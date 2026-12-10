@@ -1007,6 +1007,8 @@ struct SettingsView: View {
                 Text("Remaps Caps Lock to the \"hyper\" key. While you hold Caps Lock, your keypresses get Control-Option-Command-Shift added — so **Caps Lock + R** triggers recording, **Caps Lock + C** opens clipboard history, and so on. This replaces the separate Hyperkey app.")
                     .font(.caption)
                     .foregroundColor(.secondary)
+
+                SecureInputNotice(boxed: false)
             } header: {
                 Label("Hyper Key", systemImage: "capslock")
             }
@@ -1017,6 +1019,7 @@ struct SettingsView: View {
                     featureRow(icon: "2.circle", text: "Requires Accessibility + Input Monitoring permission (you'll be prompted)")
                     featureRow(icon: "3.circle", text: "Quit the separate Hyperkey app if it's running, to avoid conflicts")
                     featureRow(icon: "4.circle", text: "Normal Caps Lock is restored automatically when you quit AIHelper")
+                    featureRow(icon: "5.circle", text: "Pauses while a password field is focused: macOS Secure Input hides the keyboard from every other app")
                 }
             } header: {
                 Label("Notes", systemImage: "info.circle")

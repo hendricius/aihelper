@@ -38,6 +38,10 @@ Hyper Key is on, Caps Lock no longer toggles caps (hold Shift to type capitals),
 Lock behavior is restored automatically when you quit AIHelper. You can turn it off any time in
 **Settings → Hyper Key**.
 
+One thing macOS decides for every app: while a **password field** is focused, Secure Input hides
+the keyboard from everything else, so Caps Lock shortcuts pause until you leave the field. AIHelper
+says so in its menu bar popover and under **Settings → Hyper Key** instead of going quiet.
+
 ## Features
 
 - ⌨️ Built-in **Hyper Key** (on by default): Caps Lock becomes ⌃⌥⌘⇧, so **Caps Lock + R** records — no separate Hyperkey app needed
@@ -208,6 +212,7 @@ AIHelper/
 ├── ContentView.swift                  # Menu-bar popover UI
 ├── SettingsView.swift                 # Settings (API, vocabulary, wake/stop word, hyper key, dev machines, history, about)
 ├── HyperKeyManager.swift              # Built-in Caps Lock → ⌃⌥⌘⇧ hyper key
+├── SecureInputMonitor.swift           # Notices when a password field (Secure Input) silences the hyper key
 ├── CaffeineManager.swift              # Keep Awake (IOKit power assertion, 1–5h or until turned off)
 ├── APIProvider.swift                  # OpenAI / AI Coordinator provider abstraction
 ├── WhisperService.swift               # Audio transcription (provider-routed)

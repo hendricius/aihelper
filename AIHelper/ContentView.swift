@@ -101,6 +101,9 @@ struct ContentView: View {
                 .cornerRadius(6)
             }
 
+            // Hyper Key silenced by another app's Secure Input (a focused password field)
+            SecureInputNotice()
+
             // Recording section - more compact
             HStack(spacing: 16) {
                 // Recording button

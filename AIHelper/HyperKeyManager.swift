@@ -32,6 +32,10 @@ private func forceCapsLockOff() {
 ///     (`0x70000006D`) so it stops toggling. While F18 is held, the tap adds the four
 ///     hyper modifiers to every keypress and swallows F18 itself.
 ///
+/// The tap sees nothing while another app has Secure Input on (a focused password field).
+/// Nothing here can change that; `SecureInputMonitor` notices it so the UI can say why
+/// Caps Lock shortcuts stopped responding.
+///
 /// Crucially, we never remap Caps Lock unless the tap is live — otherwise a missing
 /// permission would leave Caps Lock doing nothing. We also force Caps Lock off before
 /// remapping so it can't get stuck in the "on" state.
@@ -163,6 +167,8 @@ final class HyperKeyManager {
         forceCapsLockOff()          // never leave Caps Lock stuck "on"
         remapCapsLock(toF18: true)
         hyperLog("Hyper key fully active (tap + remap)")
+        // Armed is not the same as working: Secure Input silences the tap. Watch for it.
+        SecureInputMonitor.shared.start()
         return true
     }
 
@@ -170,6 +176,7 @@ final class HyperKeyManager {
     func disable() {
         hyperLog("disable() called")
         endPermissionWatch()
+        SecureInputMonitor.shared.stop()
         removeTap()
         remapCapsLock(toF18: false)
         forceCapsLockOff()
@@ -179,9 +186,16 @@ final class HyperKeyManager {
     /// Restore the OS-level Caps Lock mapping. Call on app quit.
     func resetMapping() {
         hyperLog("resetMapping() called")
+        SecureInputMonitor.shared.stop()
         removeTap()
         remapCapsLock(toF18: false)
         forceCapsLockOff()
+    }
+
+    /// Secure Input switched on or off. Key events that fell inside it never reached the
+    /// tap, so whatever it believes about Caps Lock being held may be wrong: forget it.
+    func secureInputDidChange() {
+        hyperDown = false
     }
 
     // MARK: - hidutil remap
