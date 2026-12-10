@@ -35,7 +35,6 @@ struct SettingsView: View {
     @AppStorage(WakeWordDefaults.useFormattingModeKey) private var wakeWordUseFormatting = WakeWordDefaults.defaultUseFormattingMode
     @AppStorage(HyperKeyManager.enabledKey) private var hyperKeyEnabled = true
     @AppStorage(WelcomeWindowController.completedKey) private var welcomeCompleted = false
-    @StateObject private var devMachinesViewModel = DevelopmentMachinesViewModel()
     @AppStorage(ScreenshotNotesStore.handoffFormatKey) private var screenshotHandoffFormat = ScreenshotNotesStore.HandoffFormat.pdf.rawValue
     @AppStorage(ScreenshotNotesStore.captureModeKey) private var screenshotCaptureMode = ScreenshotNotesStore.CaptureMode.quick.rawValue
     @AppStorage(ScreenshotNotesStore.autoDictateKey) private var screenshotAutoDictate = true
@@ -71,7 +70,6 @@ struct SettingsView: View {
         case hyperKey
         case caffeine
         case screenshotNotes
-        case developmentMachines
         case api
         case email
         case permissions
@@ -132,13 +130,6 @@ struct SettingsView: View {
                         title: "Keep Awake",
                         subtitle: caffeine.isActive ? "On — \(caffeine.timeLeftText)" : "Off · \(caffeine.duration.shortLabel)",
                         section: .caffeine
-                    )
-
-                    settingsRow(
-                        icon: "desktopcomputer",
-                        title: "Development Machines",
-                        subtitle: devMachinesSubtitle,
-                        section: .developmentMachines
                     )
 
                     settingsRow(
@@ -423,8 +414,6 @@ struct SettingsView: View {
             hyperKeySettings
         case .caffeine:
             caffeineSettings
-        case .developmentMachines:
-            developmentMachinesSettings
         case .screenshotNotes:
             screenshotNotesSettings
         case .api:
@@ -1197,19 +1186,6 @@ struct SettingsView: View {
         case .notDetermined: return "Not asked yet"
         case .notApplicable: return "Not applicable"
         }
-    }
-
-    // MARK: - Development Machines
-
-    /// Sidebar subtitle reflecting the number of hosts found in `~/.ssh/config`.
-    private var devMachinesSubtitle: String {
-        let count = devMachinesViewModel.hosts.count
-        if count == 0 { return "From ~/.ssh/config" }
-        return "\(count) host\(count == 1 ? "" : "s") in ~/.ssh/config"
-    }
-
-    private var developmentMachinesSettings: some View {
-        DevelopmentMachinesListView(viewModel: devMachinesViewModel)
     }
 
     // MARK: - Transcription History

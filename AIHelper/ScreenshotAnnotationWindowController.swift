@@ -210,20 +210,6 @@ final class ScreenshotAnnotationWindowController: NSObject, NSWindowDelegate {
         }
     }
 
-    func sendToVM() {
-        commitCurrentModel()
-        Task { @MainActor in
-            await waitForLateDictations()
-            StatusOverlay.shared.showBrief(message: "Uploading session to VM…")
-            do {
-                let host = try await AgentHandoffService.sendToVM(store: store)
-                StatusOverlay.shared.showBrief(message: "Sent to \(host) – prompt typed in iTerm")
-            } catch {
-                StatusOverlay.shared.showBrief(message: error.localizedDescription)
-            }
-        }
-    }
-
     /// Asks where to save and writes a ZIP of the whole session there.
     func exportZip() {
         commitCurrentModel()
@@ -302,9 +288,6 @@ final class ScreenshotAnnotationWindowController: NSObject, NSWindowDelegate {
             },
             onSendLocal: { [weak self] in
                 self?.sendToLocalClaudeCode()
-            },
-            onSendVM: { [weak self] in
-                self?.sendToVM()
             },
             onOpenCapture: { [weak self] other in
                 // Jump into the annotate view to edit; review state is kept for the way back

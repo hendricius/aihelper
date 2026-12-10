@@ -209,20 +209,6 @@ final class ScreenshotHistoryStore: ObservableObject {
         }
     }
 
-    func sendToVM(_ entry: ScreenshotSessionEntry) {
-        busyEntryID = entry.id
-        StatusOverlay.shared.showBrief(message: "Uploading session to VM…")
-        Task { @MainActor in
-            defer { busyEntryID = nil }
-            do {
-                let host = try await AgentHandoffService.sendToVM(session: entry.session, folder: entry.folder)
-                StatusOverlay.shared.showBrief(message: "Sent to \(host) – prompt typed in iTerm")
-            } catch {
-                StatusOverlay.shared.showBrief(message: error.localizedDescription)
-            }
-        }
-    }
-
     /// Makes the session current again and opens it in the editor.
     func reopen(_ entry: ScreenshotSessionEntry) {
         guard let session = ScreenshotSessionExporter.loadSession(in: entry.folder) else {

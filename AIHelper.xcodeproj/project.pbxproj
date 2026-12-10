@@ -18,7 +18,6 @@
 		5E1A7C0D2B9F4A6E8C3D1F72 /* SecureInputMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C0D2B9F4A6E8C3D1F73 /* SecureInputMonitorTests.swift */; };
 		9CFB8F4C4EA0943F8204FA91 /* PermissionAudit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E7682A18A8B2E739EB44BA /* PermissionAudit.swift */; };
 		5E1A7C0D2B9F4A6E8C3D1F70 /* SecureInputMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C0D2B9F4A6E8C3D1F71 /* SecureInputMonitor.swift */; };
-		9D6E63DAB529E22E14452AD3 /* SSHConfigParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00853AA0ACB465AF5D15951 /* SSHConfigParserTests.swift */; };
 		A1000001 /* AIHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* AIHelperApp.swift */; };
 		A1000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* ContentView.swift */; };
 		A1000003 /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003 /* AudioRecorder.swift */; };
@@ -46,17 +45,12 @@
 		A1000027 /* StopWordDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000029 /* StopWordDetector.swift */; };
 		A1000030 /* WakeWordDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000032 /* WakeWordDefaults.swift */; };
 		A1000031 /* WakeWordDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000033 /* WakeWordDetector.swift */; };
-		A1000032 /* ScreenshotTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000034 /* ScreenshotTransferService.swift */; };
 		A1000038 /* AudioFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003A /* AudioFileManager.swift */; };
 		A1000039 /* AudioPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003B /* AudioPlayerManager.swift */; };
 		A100003A /* ClipboardItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003C /* ClipboardItem.swift */; };
 		A100003B /* ClipboardHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003D /* ClipboardHistoryStore.swift */; };
 		A100003C /* ClipboardHistoryWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003E /* ClipboardHistoryWindowController.swift */; };
 		A100003D /* ClipboardHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003F /* ClipboardHistoryView.swift */; };
-		A1000040 /* SSHConfigParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000040 /* SSHConfigParser.swift */; };
-		A1000041 /* DevelopmentMachinesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000041 /* DevelopmentMachinesViewModel.swift */; };
-		A1000042 /* DevelopmentMachinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000042 /* DevelopmentMachinesView.swift */; };
-		A1000043 /* DevelopmentMachinesWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000043 /* DevelopmentMachinesWindowController.swift */; };
 		A1000044 /* APIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000044 /* APIProvider.swift */; };
 		A1000045 /* HyperKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000045 /* HyperKeyManager.swift */; };
 		A1000046 /* CaffeineManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000046 /* CaffeineManager.swift */; };
@@ -153,17 +147,12 @@
 		A2000029 /* StopWordDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopWordDetector.swift; sourceTree = "<group>"; };
 		A2000032 /* WakeWordDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeWordDefaults.swift; sourceTree = "<group>"; };
 		A2000033 /* WakeWordDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeWordDetector.swift; sourceTree = "<group>"; };
-		A2000034 /* ScreenshotTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTransferService.swift; sourceTree = "<group>"; };
 		A200003A /* AudioFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFileManager.swift; sourceTree = "<group>"; };
 		A200003B /* AudioPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerManager.swift; sourceTree = "<group>"; };
 		A200003C /* ClipboardItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardItem.swift; sourceTree = "<group>"; };
 		A200003D /* ClipboardHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardHistoryStore.swift; sourceTree = "<group>"; };
 		A200003E /* ClipboardHistoryWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardHistoryWindowController.swift; sourceTree = "<group>"; };
 		A200003F /* ClipboardHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardHistoryView.swift; sourceTree = "<group>"; };
-		A2000040 /* SSHConfigParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigParser.swift; sourceTree = "<group>"; };
-		A2000041 /* DevelopmentMachinesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentMachinesViewModel.swift; sourceTree = "<group>"; };
-		A2000042 /* DevelopmentMachinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentMachinesView.swift; sourceTree = "<group>"; };
-		A2000043 /* DevelopmentMachinesWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentMachinesWindowController.swift; sourceTree = "<group>"; };
 		A2000044 /* APIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIProvider.swift; sourceTree = "<group>"; };
 		A2000045 /* HyperKeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HyperKeyManager.swift; sourceTree = "<group>"; };
 		A2000046 /* CaffeineManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaffeineManager.swift; sourceTree = "<group>"; };
@@ -192,7 +181,6 @@
 		A536A4BE4A7652107B042EDA /* TranscriptionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TranscriptionStoreTests.swift; sourceTree = "<group>"; };
 		AE2A2AA6FC61124C7A9809E5 /* PermissionAuditTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionAuditTests.swift; sourceTree = "<group>"; };
 		5E1A7C0D2B9F4A6E8C3D1F73 /* SecureInputMonitorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SecureInputMonitorTests.swift; sourceTree = "<group>"; };
-		B00853AA0ACB465AF5D15951 /* SSHConfigParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SSHConfigParserTests.swift; sourceTree = "<group>"; };
 		D8AE3119322D0E9C0C80C6B0 /* SafetyUtilsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SafetyUtilsTests.swift; sourceTree = "<group>"; };
 		F0E7682A18A8B2E739EB44BA /* PermissionAudit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionAudit.swift; sourceTree = "<group>"; };
 		7690C5B20C3E454A9EBA1388 /* Meeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meeting.swift; sourceTree = "<group>"; };
@@ -249,7 +237,6 @@
 				9C7C66548BE1B6EF8AAE995B /* FailedRequestStoreTests.swift */,
 				678066F0645ECFC031B13219 /* FormattingServiceTests.swift */,
 				7FDEB5A6908047852B83F2D5 /* KeyboardShortcutTests.swift */,
-				B00853AA0ACB465AF5D15951 /* SSHConfigParserTests.swift */,
 				D8AE3119322D0E9C0C80C6B0 /* SafetyUtilsTests.swift */,
 				A536A4BE4A7652107B042EDA /* TranscriptionStoreTests.swift */,
 				A0B3423A69FC83216B9A53C7 /* WhisperServiceTests.swift */,
@@ -304,10 +291,6 @@
 				A2000029 /* StopWordDetector.swift */,
 				A2000032 /* WakeWordDefaults.swift */,
 				A2000033 /* WakeWordDetector.swift */,
-				A2000040 /* SSHConfigParser.swift */,
-				A2000041 /* DevelopmentMachinesViewModel.swift */,
-				A2000042 /* DevelopmentMachinesView.swift */,
-				A2000043 /* DevelopmentMachinesWindowController.swift */,
 				A2000044 /* APIProvider.swift */,
 				A2000045 /* HyperKeyManager.swift */,
 				A2000046 /* CaffeineManager.swift */,
@@ -333,7 +316,6 @@
 				A2000049 /* DictationController.swift */,
 				A2000048 /* AgentHandoffService.swift */,
 				A2000022 /* NameExtractor.swift */,
-				A2000034 /* ScreenshotTransferService.swift */,
 				A200003D /* ClipboardHistoryStore.swift */,
 				A200003E /* ClipboardHistoryWindowController.swift */,
 				A200003F /* ClipboardHistoryView.swift */,
@@ -512,17 +494,12 @@
 				A1000030 /* WakeWordDefaults.swift in Sources */,
 				A1000031 /* WakeWordDetector.swift in Sources */,
 				A100001F /* NameExtractor.swift in Sources */,
-				A1000032 /* ScreenshotTransferService.swift in Sources */,
 				A1000038 /* AudioFileManager.swift in Sources */,
 				A1000039 /* AudioPlayerManager.swift in Sources */,
 				A100003A /* ClipboardItem.swift in Sources */,
 				A100003B /* ClipboardHistoryStore.swift in Sources */,
 				A100003C /* ClipboardHistoryWindowController.swift in Sources */,
 				A100003D /* ClipboardHistoryView.swift in Sources */,
-				A1000040 /* SSHConfigParser.swift in Sources */,
-				A1000041 /* DevelopmentMachinesViewModel.swift in Sources */,
-				A1000042 /* DevelopmentMachinesView.swift in Sources */,
-				A1000043 /* DevelopmentMachinesWindowController.swift in Sources */,
 				A1000044 /* APIProvider.swift in Sources */,
 				A1000045 /* HyperKeyManager.swift in Sources */,
 				A1000046 /* CaffeineManager.swift in Sources */,
@@ -572,7 +549,6 @@
 				44C7070CFA3DABE3CBBB093B /* FailedRequestStoreTests.swift in Sources */,
 				0B3A5BD646822AF2AA4C71E7 /* FormattingServiceTests.swift in Sources */,
 				007BCA862380CDB575E3BF89 /* KeyboardShortcutTests.swift in Sources */,
-				9D6E63DAB529E22E14452AD3 /* SSHConfigParserTests.swift in Sources */,
 				21A0E1C313E44A4A19C8C81D /* SafetyUtilsTests.swift in Sources */,
 				8A6CA02EB53BB2A4B710A791 /* TranscriptionStoreTests.swift in Sources */,
 				3C748A6E34D27C88C306D9C1 /* WhisperServiceTests.swift in Sources */,

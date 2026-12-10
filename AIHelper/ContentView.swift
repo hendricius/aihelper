@@ -6,7 +6,6 @@ struct ContentView: View {
     @EnvironmentObject var recordingManager: RecordingManager
     @EnvironmentObject var permissionManager: PermissionManager
     @EnvironmentObject var failedRequestStore: FailedRequestStore
-    @StateObject private var devMachinesViewModel = DevelopmentMachinesViewModel()
     @ObservedObject private var screenshotStore = ScreenshotNotesStore.shared
     @ObservedObject private var screenshotHistory = ScreenshotHistoryStore.shared
     @State private var showingAllHistory = false
@@ -260,12 +259,6 @@ struct ContentView: View {
                     }
                 }
             }
-
-            // Development machines (hosts from ~/.ssh/config)
-            if !devMachinesViewModel.hosts.isEmpty {
-                Divider()
-                DevelopmentMachinesInlineView(viewModel: devMachinesViewModel)
-            }
         }
         .padding()
         .frame(width: 380, height: calculatedHeight)
@@ -313,12 +306,6 @@ struct ContentView: View {
         // Add height for failed requests
         if !failedRequestStore.failedRequests.isEmpty {
             height += CGFloat(failedRequestStore.failedRequests.count) * 80
-        }
-
-        // Add height for the inline Development Machines list
-        if !devMachinesViewModel.hosts.isEmpty {
-            let listHeight = min(CGFloat(devMachinesViewModel.hosts.count) * 36, 200)
-            height += listHeight + 44  // header row + divider + spacing
         }
 
         return height
