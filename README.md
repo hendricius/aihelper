@@ -7,10 +7,6 @@ or casual message — all from the menu bar. It also ships with a **built-in Hyp
 
 **Open source · MIT licensed · created by Hendrik Kleinwächter.**
 
-<p align="center">
-  <img src="docs/screenshots/hero.png" width="840" alt="AIHelper on macOS: the menu-bar popover with recording controls and your development machines, next to the Settings window, on a macOS desktop">
-</p>
-
 ## Download
 
 Grab the latest pre-built app from the [Releases page](https://github.com/hendricius/aihelper/releases),
@@ -53,7 +49,6 @@ says so in its menu bar popover and under **Settings → Hyper Key** instead of 
 - 🛑 **Stop word**: say a word like *"over"* and recording stops automatically, then the text is inserted right at your cursor
 - 🗣️ Hands-free recording: start with a wake word too (speech recognition runs locally)
 - 👥 **[Meeting transcription](#meeting-transcription)** (`⌃⌥⌘⇧N`) — records your microphone and whatever your Mac plays, so it works in Zoom, Meet, Teams, Slack or FaceTime without a bot joining the call; stop it and you get a transcript that says who said what
-- 🖥️ **Development Machines** overview — every host from your `~/.ssh/config`, with one-click copy / Terminal / browser
 - 🧠 Custom vocabulary to improve spelling of names and technical terms
 - 📋 Clipboard history manager (`⌃⌥⌘⇧C`)
 - 📸 **[Screenshot Notes](#screenshot-notes)** — grab the front window (`⌃⌥⌘⇧A`), drag boxes on the frozen image and dictate a note per box; `⌃⌥⌘⇧D` turns the whole session into a PDF on your clipboard, ready to paste into Claude, ChatGPT or an agent. Keeps a history of recent sessions so you can export one again
@@ -75,23 +70,20 @@ says so in its menu bar popover and under **Settings → Hyper Key** instead of 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/development-machines.png" alt="Development Machines list parsed from ~/.ssh/config"><br>
-      <b>Development Machines</b> — every host from your <code>~/.ssh/config</code>, with one-click copy <code>ssh</code>, open in Terminal, or open in the browser.
-    </td>
-    <td width="50%" valign="top">
       <img src="docs/screenshots/wake-word.png" alt="Wake word settings for hands-free recording"><br>
       <b>Hands-free wake word</b> — say a word to start recording. Speech recognition runs locally on your Mac.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <img src="docs/screenshots/hyper-key.png" alt="Hyper Key settings remapping Caps Lock to Control-Option-Command-Shift"><br>
       <b>Built-in Hyper Key</b> — Caps Lock becomes ⌃⌥⌘⇧, so <b>Caps Lock + R</b> records — no separate Hyperkey app needed.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="docs/screenshots/clipboard-history.png" alt="Clipboard history window"><br>
       <b>Clipboard history</b> — a searchable history of what you copied, opened with <code>⌃⌥⌘⇧C</code>.
     </td>
+    <td width="50%" valign="top"></td>
   </tr>
   <tr>
     <td width="50%" valign="top">
@@ -171,13 +163,6 @@ and transcription works. If you'd rather use **AI Coordinator**, enter that key 
 the **Active Provider**. The active provider is used for both transcription and formatting. Both
 providers speak the same OpenAI-compatible API shape; only the endpoint, key, and model differ.
 
-## Development Machines
-
-If you SSH into dev boxes or VMs, **Settings → Development Machines** lists every host from your
-`~/.ssh/config`. Each row gives you one-click actions to copy the `ssh` command, open it in a new
-Terminal tab, or open it in your browser — and you can mark one as the default target for screenshot
-transfer. Nothing is sent anywhere; it just reads your local SSH config.
-
 ## Customizing transcription
 
 - **Custom vocabulary** (`Settings → Vocabulary`) — add names and technical terms so they're spelled correctly.
@@ -246,8 +231,6 @@ AIHelper/
 ├── TranscriptionServiceRouter.swift   # Transcription routing + timeout
 ├── RecordingManager.swift             # Orchestrates recording + transcription
 ├── WakeWordDetector.swift / StopWordDetector.swift  # Hands-free recording
-├── SSHConfigParser.swift              # Parses ~/.ssh/config for Development Machines
-├── DevelopmentMachines*.swift         # Development Machines list (from ~/.ssh/config)
 ├── ClipboardHistory*.swift            # Clipboard history manager
 ├── ScreenCaptureService.swift         # Captures the frontmost window (+ browser tab URL)
 ├── QuickCapture*.swift / QuickNoteHUD.swift  # Freeze, drag an area, small note popup
@@ -256,7 +239,7 @@ AIHelper/
 ├── ScreenshotHistory*.swift           # Recent sessions: export again, reopen, delete
 ├── ScreenshotSessionExporter.swift    # notes.md / PDF / ZIP for any session folder
 ├── ScreenshotPDFExporter.swift / ScreenshotMarkdownExporter.swift
-├── AgentHandoffService.swift          # Hands a session to Claude Code locally or on a VM
+├── AgentHandoffService.swift          # Hands a session to Claude Code in a new iTerm tab
 ├── DictationController.swift          # Push-to-talk dictation for note fields
 └── Models/                            # Data models
 ```

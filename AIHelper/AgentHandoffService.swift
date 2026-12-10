@@ -18,8 +18,7 @@ enum AgentHandoffError: LocalizedError {
     }
 }
 
-/// Hands the current session to Claude Code – either locally (new iTerm tab in
-/// the session folder) or on the VM the current iTerm session is connected to.
+/// Hands the current session to Claude Code in a new iTerm tab in the session folder.
 @MainActor
 enum AgentHandoffService {
 
@@ -75,39 +74,6 @@ enum AgentHandoffService {
         """
         try await run(script)
         logger.info("Started local Claude Code in \(folder)")
-    }
-
-    // MARK: - VM
-
-    /// Copies a portable copy of the session to the VM behind the current iTerm
-    /// session and types the prompt into that session (Claude Code is expected
-    /// to be running there). Returns the host alias.
-    static func sendToVM(store: ScreenshotNotesStore) async throws -> String {
-        guard !store.session.captures.isEmpty else { throw AgentHandoffError.emptySession }
-        store.flush()
-        return try await sendToVM(session: store.session, folder: store.sessionFolder)
-    }
-
-    /// Same for any session folder (used by the history for finished sessions).
-    static func sendToVM(session: ScreenshotSession, folder: URL) async throws -> String {
-        guard !session.captures.isEmpty else { throw AgentHandoffError.emptySession }
-
-        let host = try await ScreenshotTransferService.shared.detectCurrentHostAlias()
-        let staging = try ScreenshotSessionExporter.stagePortableCopy(for: session, folder: folder)
-        defer { try? FileManager.default.removeItem(at: staging.deletingLastPathComponent()) }
-
-        let remoteParent = "/tmp"
-        try await ScreenshotTransferService.shared.transferDirectory(
-            localURL: staging,
-            hostAlias: host,
-            remoteParent: remoteParent
-        )
-
-        let remoteNotes = "\(remoteParent)/\(staging.lastPathComponent)/\(ScreenshotNotesStore.notesFileName)"
-        let prompt = prompt(for: session, notesPath: remoteNotes)
-        await ScreenshotTransferService.shared.typeInTerminal(prompt)
-        logger.info("Sent session to \(host) at \(remoteNotes)")
-        return host
     }
 
     // MARK: - Helpers

@@ -90,10 +90,11 @@ struct ScreenshotHistoryView: View {
                     Image(nsImage: thumb)
                         .resizable()
                         .aspectRatio(contentMode: .fill)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .frame(width: 96, height: 64)
                 }
             }
             .frame(width: 96, height: 64)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Circle().fill(Color.green).frame(width: 7, height: 7)
@@ -185,13 +186,14 @@ struct ScreenshotHistoryRow: View {
                     Image(nsImage: thumbnail)
                         .resizable()
                         .aspectRatio(contentMode: .fill)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .frame(width: 96, height: 64)
                 } else {
                     Image(systemName: "photo")
                         .foregroundColor(.secondary)
                 }
             }
             .frame(width: 96, height: 64)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
             .overlay(
                 RoundedRectangle(cornerRadius: 6)
                     .stroke(Color.gray.opacity(0.25), lineWidth: 1)
@@ -242,9 +244,6 @@ struct ScreenshotHistoryRow: View {
                 Divider()
                 Button { history.sendToLocalClaudeCode(entry) } label: {
                     Label("Send to Claude Code (this Mac)", systemImage: "terminal")
-                }
-                Button { history.sendToVM(entry) } label: {
-                    Label("Send to VM of current iTerm tab", systemImage: "server.rack")
                 }
                 Divider()
                 Button { history.savePDFAs(entry, parent: NSApp.keyWindow) } label: {
@@ -354,10 +353,13 @@ struct ScreenshotNotesInlineView: View {
                             Image(nsImage: thumb)
                                 .resizable()
                                 .aspectRatio(contentMode: .fill)
-                                .clipShape(RoundedRectangle(cornerRadius: 3))
+                                .frame(width: 40, height: 28)
                         }
                     }
                     .frame(width: 40, height: 28)
+                    // Clip the box, not the image: a portrait screenshot filled to 40 pt wide
+                    // is far taller than 28 pt and otherwise spills over the card.
+                    .clipShape(RoundedRectangle(cornerRadius: 3))
                     VStack(alignment: .leading, spacing: 1) {
                         Text(latest.title)
                             .font(.caption)

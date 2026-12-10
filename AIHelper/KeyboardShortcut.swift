@@ -120,12 +120,6 @@ struct ShortcutConfig: Hashable {
         name: "Cancel Processing"
     )
 
-    static let sendScreenshot = ShortcutConfig(
-        keyCode: 1,  // S key
-        modifiers: [.control, .option, .command, .shift],
-        name: "Send Screenshot to VM"
-    )
-
     static let clipboardHistory = ShortcutConfig(
         keyCode: 8,  // C
         modifiers: [.control, .option, .command, .shift],

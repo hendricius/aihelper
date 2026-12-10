@@ -117,7 +117,6 @@ struct ScreenshotAnnotationView: View {
     let onExportPDF: () -> Void
     let onExportZip: () -> Void
     let onSendLocal: () -> Void
-    let onSendVM: () -> Void
     let onOpenCapture: (ScreenshotCapture) -> Void
     let onNewCapture: () -> Void
 
@@ -558,9 +557,6 @@ struct ScreenshotAnnotationView: View {
                     Label("Send to Claude Code (this Mac)   ⇧⌘K", systemImage: "terminal")
                 }
                 .keyboardShortcut("k", modifiers: [.command, .shift])
-                Button(action: onSendVM) {
-                    Label("Send to VM of current iTerm tab", systemImage: "server.rack")
-                }
                 Divider()
                 Button(action: onCopyMarkdown) {
                     Label("Copy Markdown   ⇧⌘C", systemImage: "doc.on.clipboard")

@@ -80,12 +80,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.handleCancelHotkey()
             }),
 
-            // Ctrl+Option+Cmd+Shift+S: Send Screenshot to VM
-            (.sendScreenshot, { [weak self] in
-                print("Screenshot transfer hotkey triggered!")
-                self?.handleScreenshotHotkey()
-            }),
-
             // Ctrl+Option+Cmd+Shift+C: Clipboard History
             (.clipboardHistory, {
                 print("Clipboard history hotkey triggered!")
@@ -131,7 +125,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         print("  - Ctrl+Option+Cmd+Shift+R: Toggle Recording")
         print("  - Ctrl+Option+Cmd+Shift+E: Email Reply")
         print("  - Ctrl+Option+Cmd+Shift+T: Casual Message")
-        print("  - Ctrl+Option+Cmd+Shift+S: Send Screenshot to VM")
         print("  - Ctrl+Option+Cmd+Shift+C: Clipboard History")
         print("  - Ctrl+Option+Cmd+Shift+A: Annotate Screenshot")
         print("  - Ctrl+Option+Cmd+Shift+D: Export Screenshot Notes")
@@ -217,32 +210,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 manager.cancelProcessing()
             } else {
                 print("Not processing, ignoring cancel hotkey")
-            }
-        }
-    }
-
-    private func handleScreenshotHotkey() {
-        print("handleScreenshotHotkey called")
-
-        Task { @MainActor in
-            do {
-                // Show "Uploading..." status
-                StatusOverlay.shared.showBrief(message: "Uploading screenshot...")
-
-                let result = try await ScreenshotTransferService.shared.transferClipboardScreenshot()
-
-                // Show success feedback
-                StatusOverlay.shared.showBrief(message: "Sent to \(result.hostAlias)")
-                print("Screenshot transfer succeeded: sent to \(result.hostAlias) at \(result.remotePath)")
-
-            } catch {
-                // Show error feedback
-                let errorMessage = error.localizedDescription
-                StatusOverlay.shared.showBrief(message: errorMessage)
-                print("========== SCREENSHOT TRANSFER FAILED ==========")
-                print("Error: \(errorMessage)")
-                print("Full error: \(error)")
-                print("================================================")
             }
         }
     }
