@@ -10,6 +10,8 @@ jobs:
   test:
     name: Build and Test
     runs-on: macos-latest
+    # A test host that hangs (a system prompt nobody can answer) must not sit for six hours.
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -23,32 +25,32 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      # Builds the app and the test bundle. Signed ad hoc ("-", Xcode's "Sign to Run
+      # Locally"): the runner has no certificate, and the tests run inside the app, which
+      # macOS will not load a test bundle into when either of them is unsigned.
       - name: Build
         run: |
-          xcodebuild build \
+          xcodebuild build-for-testing \
             -project AIHelper.xcodeproj \
             -scheme AIHelper \
             -destination 'platform=macOS' \
             -configuration Debug \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO
+            -derivedDataPath build/ci \
+            CODE_SIGN_IDENTITY=-
 
+      # No guard and no continue-on-error: a failing test fails the job. This step used to
+      # look for TEST_HOST in the scheme's build settings, never found it, and skipped the
+      # whole suite while the job stayed green.
       - name: Run Tests
-        continue-on-error: true
         run: |
-          # Check if scheme has test action configured
-          if xcodebuild -project AIHelper.xcodeproj -scheme AIHelper -showBuildSettings 2>&1 | grep -q "TEST_HOST"; then
-            xcodebuild test \
-              -project AIHelper.xcodeproj \
-              -scheme AIHelper \
-              -destination 'platform=macOS' \
-              -configuration Debug \
-              CODE_SIGN_IDENTITY="" \
-              CODE_SIGNING_REQUIRED=NO \
-              -resultBundlePath TestResults.xcresult
-          else
-            echo "Test action not configured for scheme, skipping tests"
-          fi
+          xcodebuild test-without-building \
+            -project AIHelper.xcodeproj \
+            -scheme AIHelper \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/ci \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 120 \
+            -resultBundlePath TestResults.xcresult
 
       - name: Upload test results
         uses: actions/upload-artifact@v4

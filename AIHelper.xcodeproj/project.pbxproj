@@ -15,7 +15,9 @@
 		61622B6818EC9277E63F0D2F /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8459A793088ABFEEEDEF1BAE /* MenuBarController.swift */; };
 		8A6CA02EB53BB2A4B710A791 /* TranscriptionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A536A4BE4A7652107B042EDA /* TranscriptionStoreTests.swift */; };
 		9CF6F3E88A9DEF2B7BCCFAAE /* PermissionAuditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2A2AA6FC61124C7A9809E5 /* PermissionAuditTests.swift */; };
+		5E1A7C0D2B9F4A6E8C3D1F72 /* SecureInputMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C0D2B9F4A6E8C3D1F73 /* SecureInputMonitorTests.swift */; };
 		9CFB8F4C4EA0943F8204FA91 /* PermissionAudit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E7682A18A8B2E739EB44BA /* PermissionAudit.swift */; };
+		5E1A7C0D2B9F4A6E8C3D1F70 /* SecureInputMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C0D2B9F4A6E8C3D1F71 /* SecureInputMonitor.swift */; };
 		9D6E63DAB529E22E14452AD3 /* SSHConfigParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00853AA0ACB465AF5D15951 /* SSHConfigParserTests.swift */; };
 		A1000001 /* AIHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* AIHelperApp.swift */; };
 		A1000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* ContentView.swift */; };
@@ -189,6 +191,7 @@
 		A200005C /* ScreenshotNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotNote.swift; sourceTree = "<group>"; };
 		A536A4BE4A7652107B042EDA /* TranscriptionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TranscriptionStoreTests.swift; sourceTree = "<group>"; };
 		AE2A2AA6FC61124C7A9809E5 /* PermissionAuditTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionAuditTests.swift; sourceTree = "<group>"; };
+		5E1A7C0D2B9F4A6E8C3D1F73 /* SecureInputMonitorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SecureInputMonitorTests.swift; sourceTree = "<group>"; };
 		B00853AA0ACB465AF5D15951 /* SSHConfigParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SSHConfigParserTests.swift; sourceTree = "<group>"; };
 		D8AE3119322D0E9C0C80C6B0 /* SafetyUtilsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SafetyUtilsTests.swift; sourceTree = "<group>"; };
 		F0E7682A18A8B2E739EB44BA /* PermissionAudit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionAudit.swift; sourceTree = "<group>"; };
@@ -207,6 +210,7 @@
 		32747B1AFA4E4DBE98D71D0E /* SpeakerDiarization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerDiarization.swift; sourceTree = "<group>"; };
 		29060FF82C624361A00E4647 /* MeetingPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingPlannerTests.swift; sourceTree = "<group>"; };
 		9BD74162C6F746E289C88911 /* SpeakerDiarizationSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerDiarizationSmokeTests.swift; sourceTree = "<group>"; };
+		5E1A7C0D2B9F4A6E8C3D1F71 /* SecureInputMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SecureInputMonitor.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -256,6 +260,7 @@
 				C7CEB45E7A1F44649F78411F /* MeetingStoreTests.swift */,
 				29060FF82C624361A00E4647 /* MeetingPlannerTests.swift */,
 				9BD74162C6F746E289C88911 /* SpeakerDiarizationSmokeTests.swift */,
+				5E1A7C0D2B9F4A6E8C3D1F73 /* SecureInputMonitorTests.swift */,
 			);
 			name = AIHelperTests;
 			path = AIHelperTests;
@@ -337,6 +342,7 @@
 				A2000009 /* Info.plist */,
 				A200000A /* AIHelper.entitlements */,
 				F0E7682A18A8B2E739EB44BA /* PermissionAudit.swift */,
+				5E1A7C0D2B9F4A6E8C3D1F71 /* SecureInputMonitor.swift */,
 				8459A793088ABFEEEDEF1BAE /* MenuBarController.swift */,
 				199A38964DB24CC98DF22ABE /* SpeechSegmenter.swift */,
 				D691451A08854172A766F925 /* SystemAudioCapture.swift */,
@@ -543,6 +549,7 @@
 				A1000049 /* DictationController.swift in Sources */,
 				A1000048 /* AgentHandoffService.swift in Sources */,
 				9CFB8F4C4EA0943F8204FA91 /* PermissionAudit.swift in Sources */,
+				5E1A7C0D2B9F4A6E8C3D1F70 /* SecureInputMonitor.swift in Sources */,
 				61622B6818EC9277E63F0D2F /* MenuBarController.swift in Sources */,
 				19F1F3ABCCF54E29A4AEBCD1 /* Meeting.swift in Sources */,
 				9DB5EC1686D7476CABA7CEF3 /* SpeechSegmenter.swift in Sources */,
@@ -576,6 +583,7 @@
 				D08FEA31B27B4CA6B4E84089 /* MeetingStoreTests.swift in Sources */,
 				5845B0874375416A85FBF412 /* MeetingPlannerTests.swift in Sources */,
 				CC3473055B804515A9C9FF3A /* SpeakerDiarizationSmokeTests.swift in Sources */,
+				5E1A7C0D2B9F4A6E8C3D1F72 /* SecureInputMonitorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -733,7 +741,7 @@
 				CODE_SIGN_ENTITLEMENTS = AIHelper/AIHelper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -744,7 +752,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aihelper.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -760,7 +768,7 @@
 				CODE_SIGN_ENTITLEMENTS = AIHelper/AIHelper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -771,7 +779,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aihelper.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
