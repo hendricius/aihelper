@@ -93,11 +93,6 @@ final class SecureInputMonitorTests: XCTestCase {
         XCTAssertTrue(pastText.contains("work again now"))
     }
 
-    // THROWAWAY: proves the CI job turns red on a failing test. Removed in the next commit.
-    func testThrowawayFailureToProveCITurnsRed() {
-        XCTFail("deliberate failure: CI must turn red")
-    }
-
     /// The live probe is checked for shape only: whether Secure Input is on depends on what
     /// has focus on this Mac while the tests run.
     func testLiveProbeIsConsistent() {
